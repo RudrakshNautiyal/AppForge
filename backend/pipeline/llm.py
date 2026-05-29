@@ -3,7 +3,7 @@ import google.generativeai as genai
 import asyncio
 import os
 
-genai.configure(api_key="AIzaSyCP2YctCwrYGAvy3PYC_8Yht7FEd8Aqj2k")
+genai.configure(api_key="Your Gemini key here ")
 MODEL = "gemini-2.0-flash"
 
 
