@@ -231,3 +231,6 @@ Outputs a timestamped `eval_results_*.json` with:
 2. Build command: `cd frontend && npm install && npm run build && cd ../backend && pip install -r requirements.txt`
 3. Start command: `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`
 4. Add `GEMINI_API_KEY` in Environment Variables
+
+## Author
+Rudraksh Nautiyal - B.Tech CSE 
