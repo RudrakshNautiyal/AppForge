@@ -89,7 +89,7 @@ appforge/
 │   ├── main.py                  # FastAPI app, routes, pipeline orchestration
 │   ├── requirements.txt
 │   └── pipeline/
-│       ├── llm.py               # Anthropic API wrapper with retry
+│       ├── llm.py               # Gemini API wrapper with retry
 │       ├── stage1_intent.py     # Intent extraction
 │       ├── stage2_design.py     # System design generation
 │       ├── stage3_schema.py     # UI/API/DB/Auth schema generation
@@ -126,8 +126,16 @@ cd appforge
 ```bash
 cd backend
 pip install -r requirements.txt
-cp .env.example .env
-# Add your ANTHROPIC_API_KEY to .env
+```
+
+Add your Gemini API key directly in `backend/pipeline/llm.py`:
+```python
+genai.configure(api_key="AIza...your key here")
+```
+
+Get your free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+
+```bash
 uvicorn main:app --reload --port 8000
 ```
 
@@ -209,11 +217,11 @@ Outputs a timestamped `eval_results_*.json` with:
 
 | Setting | Latency | Cost | Quality |
 |---|---|---|---|
-| temperature=0.1 (gen stages) | ~10-15s | ~$0.03/req | High consistency |
-| temperature=0.0 (refinement) | ~5-8s | ~$0.02/req | Deterministic fixes |
+| temperature=0.1 (gen stages) | ~10-15s | Free tier | High consistency |
+| temperature=0.0 (refinement) | ~5-8s | Free tier | Deterministic fixes |
 | max_tokens per stage | Tuned per stage | Controlled | No truncation |
 
-Total cost per generation: ~$0.08-0.15 depending on prompt complexity.
+**Model:** Gemini 2.0 Flash — chosen for large context window, fast response, and generous free tier (1500 req/day).
 
 ---
 
@@ -222,4 +230,4 @@ Total cost per generation: ~$0.08-0.15 depending on prompt complexity.
 1. Create a **Web Service** on Render
 2. Build command: `cd frontend && npm install && npm run build && cd ../backend && pip install -r requirements.txt`
 3. Start command: `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`
-4. Add `ANTHROPIC_API_KEY` in Environment Variables
+4. Add `GEMINI_API_KEY` in Environment Variables
