@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+dist/
+node_modules/
+.vite/
+*.log
+eval_results_*.json
+.DS_Store
